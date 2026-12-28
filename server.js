@@ -16,7 +16,7 @@ const page=(req,title,body)=>`<!doctype html><html lang="fr"><meta charset="utf-
 const input=([n,l,t='text',req],v)=>`<label>${l}${Array.isArray(t)?`<select name="${n}">${t.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`:t==='area'?`<textarea name="${n}" rows="3">${esc(v)}</textarea>`:`<input name="${n}" type="${t}" value="${esc(v)}"${req?' required':''}>`}</label>`;
 const log=(req,action)=>q('insert into journal(utilisateur,action) values($1,$2)',[req.user.login,action]);
 const app=express();app.set('trust proxy',1);
-app.use(express.urlencoded({extended:false,limit:'600kb'}),session({secret:SESSION_SECRET,sameSite:'strict',secure:NODE_ENV==='production',httpOnly:true,maxAge:8*3600e3}));
+app.use(express.urlencoded({extended:false,limit:'1mb'}),session({secret:SESSION_SECRET,sameSite:'strict',secure:NODE_ENV==='production',httpOnly:true,maxAge:8*3600e3}));
 const h=f=>(req,res,next)=>f(req,res).catch(next);
 const tries=new Map();
 const loginPage=(req,msg='')=>vit.login(msg);
